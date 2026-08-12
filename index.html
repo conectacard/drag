@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+    
+    <!-- Configuración Avanzada Open Graph (OG Share) - Conecta Card Oficial -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://demo-soccer.pideya.contact/" />
+    <meta property="og:title" content="MARYLIN LUNA | DRAG QUEEN" />
+    <meta property="og:description" content="Descubre el perfil profesional y talento futbolístico de Raúl Arroyo. Explora su trayectoria deportiva con tu CONECTA CARD." />
+    
+    <!-- Infraestructura Multimedia Premium de Imagen de Portada -->
+    <meta property="og:image" content="https://demo-soccer.pideya.contact/og_soccer.jpg" />
+    <meta property="og:image:secure_url" content="https://demo-soccer.pideya.contact/og_soccer.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1920" />
+    <title>MARYLIN LUNA | DRAG QUEEN</title>
+    
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+
+    <!-- Estilos exclusivos para el Asistente Modal Integrado -->
+    <style>
+        .btn-asistente-modal {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            padding: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+        .btn-asistente-modal:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .asistente-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .asistente-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-family: 'Montserrat', sans-serif;
+            text-align: left;
+        }
+        .asistente-container details {
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border: 1px solid #eee;
+        }
+        .asistente-container summary {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+        }
+        .asistente-container p {
+            color: #555;
+            font-size: 0.83rem;
+            margin-top: 8px;
+            line-height: 1.4;
+            border-top: 1px solid #eaeaea;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    
+    <button id="btn-audio-control" class="audio-toggle" onclick="toggleAudioGlobal()">
+        <i id="audio-icon" class="fas fa-volume-up"></i>
+    </button>
+
+    <section id="portada-hub" class="main-hub">
+        <header class="magazine-header">
+            <div class="header-title-container">
+                <h1 class="agency-name">MARYLIN LUNA</h1>
+                <div class="download-track-container">
+                    <!-- Contenido eliminado para limpiar la vista, manteniendo el contenedor -->
+                </div>
+            </div>
+            <img src="assets/brand/logo-mini.png" alt="Logo" class="agency-logo">
+        </header>
+
+        <div class="mosaic-grid">
+            <div class="mosaic-item hero-block" onclick="openProfileZoom()">
+                <img id="profile-pic-img" src="assets/hero/main-photo.jpg" alt="Italo Pizzas Sabor Artesanal">
+                <div class="hero-overlay">
+                    <span class="edition-label">DRAG QUEEN</span>
+                    <h2 class="hero-title">MARYLIN LUNA</h2>
+                </div>
+            </div>
+
+            <div class="mosaic-item menu-block">
+    <div class="magazine-menu-grid">
+        <button class="mag-btn" onclick="showAppContent('curriculum')"><span class="num">01</span> MI HISTORIA</button>
+        <button class="mag-btn" onclick="showAppContent('cat2')"><span class="num">02</span> PORTAFOLIO DE UNA REYNA</button>
+        <button class="mag-btn" onclick="showAppContent('cat3')"><span class="num">03</span> EL PODER DE UNA DIVA</button>
+        <button class="mag-btn" onclick="showAppContent('cat4')"><span class="num">04</span> CONTRATACIONES</button>
+    </div>
+</div>
+
+            <div class="mosaic-item video-block" onclick="openYouTubeVideo()">
+                <div class="video-preview" id="yt-iframe-container">
+                    <img src="assets/hero/video-thumb.jpg" alt="Italo Pizzas Video Preview" id="yt-thumb-img">
+                    <div class="yt-play-mini" id="yt-play-icon"><i class="fab fa-youtube"></i></div>
+                </div>
+                <span class="block-label">CLIC PARA REPRODUCIR</span>
+            </div>
+
+            <div class="mosaic-item lead-block">
+                <button type="button" onclick="abrirPanelCertificadosDirecto()" class="btn-shiny-gold shine-effect" style="width: 100%; border: none; cursor: pointer; text-decoration: none; display: block; text-align: center; padding: 15px; font-weight: bold; border-radius: 5px;">
+    <i class="fas fa-award" style="margin-right: 8px;"></i> PREMIOS, CORONAS & TROFEOS
+</button>
+            </div>
+
+            <div id="panelCertificadosDirecto" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000000; z-index: 99999; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box;">
+                <div style="background: #111111; border: 1px solid #333; border-radius: 10px; width: 100%; max-width: 400px; max-height: 95vh; display: flex; flex-direction: column; padding: 15px; box-sizing: border-box;">
+
+                    <div style="text-align: center; padding-bottom: 10px;">
+                        <h3 style="font-size: 0.95rem; font-weight: bold; color: #fff; text-transform: uppercase; margin: 0 0 4px 0; font-family: 'Montserrat', sans-serif;">PREMIOS, CORONAS & TROFEOS</h3>
+                        <p style="font-size: 0.7rem; color: #aaa; margin: 0; font-family: 'Montserrat', sans-serif;">Toca una imagen para ampliarla y deslizarla</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow-y: auto; padding: 5px 0; flex-grow: 1;">
+                        <div onclick="verZoomCertificado(0)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/1.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div onclick="verZoomCertificado(1)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/2.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div onclick="verZoomCertificado(2)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/3.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div onclick="verZoomCertificado(3)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/4.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div onclick="verZoomCertificado(4)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/5.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div onclick="verZoomCertificado(5)" style="cursor: pointer; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid #444;">
+                            <img src="assets/gallery/cat1/6.jpg" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="cerrarPanelCertificadosDirecto()" style="width: 100%; padding: 12px; background: #f80101; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px;">Cerrar</button>
+                </div>
+            </div>
+
+            <!-- Modal global de Zoom con Carrusel -->
+            <div id="modalZoomCert" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.98); z-index: 9999999; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box;" onclick="cerrarZoomCertificado()">
+                <div style="position: relative; max-width: 95%; max-height: 90vh; display: flex; align-items: center; justify-content: center;" onclick="event.stopPropagation()">
+                    <img id="imgZoomCert" src="" style="max-width: 100%; max-height: 85vh; border-radius: 6px; display: block; object-fit: contain; border: 1px solid #fff;">
+                    
+                    <button type="button" onclick="cerrarZoomCertificado()" style="position: absolute; top: -15px; right: -15px; background: #f80101; color: #fff; border: none; border-radius: 50%; width: 36px; height: 36px; font-weight: bold; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">×</button>
+                    
+                    <button type="button" onclick="cambiarSlideCert(-1)" style="position: absolute; left: -20px; background: rgba(0,0,0,0.8); color: #fff; border: 1px solid #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">❮</button>
+                    
+                    <button type="button" onclick="cambiarSlideCert(1)" style="position: absolute; right: -20px; background: rgba(0,0,0,0.8); color: #fff; border: 1px solid #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">❯</button>
+                </div>
+            </div>
+
+            <script>
+            const listaCertificados = [
+                "assets/gallery/cat1/1.jpg",
+                "assets/gallery/cat1/2.jpg",
+                "assets/gallery/cat1/3.jpg",
+                "assets/gallery/cat1/4.jpg",
+                "assets/gallery/cat1/5.jpg",
+                "assets/gallery/cat1/6.jpg"
+            ];
+            let indiceActualCert = 0;
+
+            function abrirPanelCertificadosDirecto() {
+                const p = document.getElementById('panelCertificadosDirecto');
+                if (p) p.style.display = 'flex';
+            }
+
+            function cerrarPanelCertificadosDirecto() {
+                const p = document.getElementById('panelCertificadosDirecto');
+                if (p) p.style.display = 'none';
+            }
+
+            function verZoomCertificado(index) {
+                indiceActualCert = index;
+                const modal = document.getElementById('modalZoomCert');
+                const img = document.getElementById('imgZoomCert');
+                if (modal && img) {
+                    img.src = listaCertificados[indiceActualCert];
+                    modal.style.display = 'flex';
+                }
+            }
+
+            function cerrarZoomCertificado() {
+                const modal = document.getElementById('modalZoomCert');
+                if (modal) modal.style.display = 'none';
+            }
+
+            function cambiarSlideCert(direccion) {
+                indiceActualCert += direccion;
+                if (indiceActualCert < 0) {
+                    indiceActualCert = listaCertificados.length - 1;
+                } else if (indiceActualCert >= listaCertificados.length) {
+                    indiceActualCert = 0;
+                }
+                const img = document.getElementById('imgZoomCert');
+                if (img) {
+                    img.src = listaCertificados[indiceActualCert];
+                }
+            }
+            </script>
+
+            <div class="mosaic-item -block" style="display: flex; flex-direction: column; gap: 8px;">
+    <!-- Botón original de compartir (reducido un poco el padding también) -->
+    <button class="btn-magazine-share" style="padding: 10px;" onclick="shareExperienceRobust()">
+        <i class="fas fa-share-alt"></i> COMPARTEME CON OTRAS DIVAS COMO TU
+    </button>
+
+               
+    <main id="dynamic-content-layer" class="content-overlay" style="display: none;">
+    <button class="btn-close-circular" onclick="closeAppContent()">×</button>
+    <section class="tab-pane" id="curriculum-pane" style="display: none;">
+        <div style="width: 100%; text-align: center; box-sizing: border-box; padding: 10px;">
+            <h2 class="pane-title" style="display: block; width: 100%; font-size: 1.4rem; color: #f80101; margin-bottom: 15px; text-align: center;">Currículum Personal</h2>
+            <div class="cv-container" style="display: block; width: 100%; max-width: 100%; margin: 0 auto; padding: 20px; background: #fff; border-radius: 8px; text-align: left; color: #333; box-sizing: border-box;">
+        
+        <h3 style="color: #f80101; border-bottom: 2px solid #f80101; padding-bottom: 5px; margin-bottom: 15px;">Ficha Técnica y Perfil</h3>
+        <p><strong>Nombre:</strong> MARYLIN MOON</p>
+<p><strong>Edad:</strong> 28 años</p>
+<p><strong>Fecha de Nacimiento:</strong> 15 de Noviembre</p>
+<p><strong>Lugar de Nacimiento:</strong> Ciudad de México</p>
+<p><strong>Nacionalidad:</strong> Mexicana</p>
+<p><strong>Estatura:</strong> 1.85 mts (incluyendo tacón y plataforma)</p>
+<p><strong>Peso:</strong> 72 kg</p>
+
+<h3 style="margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 3px;">Formación Artística</h3>
+<p><strong>Nivel Escolar Actual:</strong> Artista Profesional Independiente / Artista Residente</p>
+<p><strong>Promedio / Desempeño:</strong> 100% Espectáculo, versatilidad y dominio total del escenario.</p>
+
+<h3 style="margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 3px;">Especialidad y Capacitación</h3>
+<p><strong>Disciplina / Posición:</strong> Lip-sync / Performance / Conducción de Shows en Vivo</p>
+<p><strong>Entrenamiento Específico:</strong> 6 años perfeccionando técnicas de maquillaje de fantasía, caracterización, confección y pasarela.</p>
+
+<h3 style="margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 3px;">Logros y Trayectoria</h3>
+<ul style="padding-left: 20px;">
+    <li>Headliner estelar en los principales recintos, antros y festivales del orgullo 2025.</li>
+    <li>Ganadora y referente en diversos certámenes de talento drag regional.</li>
+    <li>Reconocimiento especial del público por carisma, humor, producción visual y conexión con la audiencia.</li>
+</ul>
+
+        <h3 style="margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 3px;">Fortalezas Principales</h3>
+        <p><strong>Técnica y Táctica:</strong> Excelente visión de juego, velocidad explosiva y gran definición.</p>
+    </div>
+</section>
+        <section class="tab-pane" id="cat2-pane" style="display: none;"><h2 class="pane-title"></h2><div id="grid-cat2" class="carousel-zigzag-grid"></div></section>
+        <section class="tab-pane" id="cat3-pane" style="display: none;"><h2 class="pane-title"></h2><div id="grid-cat3" class="carousel-zigzag-grid"></div></section>
+        <section class="tab-pane" id="cat4-pane" style="display: none;">
+            <h2 class="pane-title">CONTACTO</h2>
+            <div class="contact-panel-robust">
+                <p class="address-tag"><i class="fas fa-microphone-alt"></i> ¡Próximas presentaciones y shows en vivo en los mejores recintos!</p>
+                <div class="social-vertical-stack">
+                    <!-- Botón 1: Facebook (Mantiene el acceso a Facebook) -->
+                    <a id="link-fb" href="https://www.facebook.com/?locale=es_LA" target="_blank" class="stack-btn fb-color"><i class="fab fa-facebook"></i> FACEBOOK</a>
+
+                    <!-- Botón 2: Instagram -->
+                    <a id="link-insta" href="https://www.instagram.com/my_sing_studio/" target="_blank" class="stack-btn insta-color"><i class="fab fa-instagram"></i> INSTAGRAM</a>
+
+                    <!-- Botón 3: Sitio Web (Imagen simulada) -->
+                    <a id="link-web" href="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" target="_blank" class="stack-btn web-color"><i class="fas fa-globe"></i> SITIO WEB</a>
+                </div>
+                <div class="qr-reubicado-container">
+                    <h4 class="qr-section-heading">ESCANEA EL CÓDIGO QR</h4>
+                    <img src="assets/hero/qr.png" alt="QR Local" class="qr-embedded-img">
+                    <a href="assets/hero/qr.png" download="qr.png" class="btn-download-qr-integrated" onclick="playClickSound()">
+                        <i class="fas fa-cloud-download-alt"></i> COMPARTIR QR
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bloque de Producción / Publicidad minimalista en una sola línea sin saltos -->
+    <div style="text-align: center; margin: 15px 0 10px 0; padding: 5px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap;">
+        <span style="font-size: 0.65rem; color: #888; font-weight: 500; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1;">
+            PRODUCIDO POR "TALENT CARD"
+        </span>
+        <a href="https://wa.me/524491472336?text=Hola,%20me%20interesa%20tener%20una%20Talent%20Card%20como%20esta." target="_blank" style="display: inline-flex; align-items: center; justify-content: center; background: #25d366; color: #ffffff; padding: 3px 8px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.65rem; line-height: 1;">
+            <i class="fab fa-whatsapp" style="font-size: 0.75rem; margin-right: 4px;"></i> CONTÁCTANOS
+        </a>
+    </div>
+
+    <div id="lightbox" class="overlay-modal" style="display: none;" onclick="closeLightbox()">
+        <button class="btn-close-circular" onclick="closeLightbox()">×</button>
+        <div class="zoom-premium-content" onclick="event.stopPropagation()">
+            <button class="btn-nav-lightbox btn-prev" onclick="changeLightboxImage(-1)"><i class="fas fa-chevron-left"></i></button>
+            <div class="zoom-image-wrapper">
+                <img id="lightbox-image" src="" alt="Zoom">
+                <img src="assets/brand/logo-mini.png" class="mini-logo-zoom-overlay">
+            </div>
+            <button class="btn-nav-lightbox btn-next" onclick="changeLightboxImage(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div id="text-zoom-modal" class="overlay-modal" style="display: none;" onclick="closeTextZoom()">
+        <div class="text-zoom-card" onclick="event.stopPropagation()">
+            <button class="btn-close-circular" style="top:-20px; right:-20px;" onclick="closeTextZoom()">×</button>
+            <div class="card-branding-header" style="display: flex; align-items: center;">
+                <img src="assets/brand/logo-mini.png" class="card-logo" style="width: 40px; margin-right: 10px;">
+                <h3 id="text-zoom-title"></h3>
+            </div>
+            <hr class="gold-divider" style="border: 0; border-top: 1px solid var(--brand-accent); margin: 15px 0;">
+            <div id="text-zoom-content" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+    <audio id="sndFxClick" src="assets/sounds/clic.mp3"></audio>
+    
+    <div id="video-lightbox-overlay" class="overlay-modal" style="display:none;" onclick="closeVideoLightbox()">
+        <button class="btn-close-circular" onclick="closeVideoLightbox()">×</button>
+        <div class="zoom-premium-content" onclick="event.stopPropagation()">
+            <div class="zoom-image-wrapper" style="width: 90%; max-width: 600px;">
+                <iframe id="video-lightbox-frame" style="width: 100%; aspect-ratio: 16/9; border: 3px solid var(--brand-accent); border-radius: 10px;" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de control para abrir y cerrar el modal del asistente -->
+    <script>
+        function abrirAsistente() {
+            document.getElementById('modalAsistente').style.display = 'flex';
+        }
+        function cerrarAsistente() {
+            document.getElementById('modalAsistente').style.display = 'none';
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
